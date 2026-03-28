@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Tracker</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" />
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+    <div id="app">
+        <div id="sidebar">
+            <div id="sidebar-header">
+                <h2>Flight Tracker</h2>
+                <div id="status-bar">
+                    <span id="flight-count">0 flights</span>
+                    <span id="update-timer"></span>
+                </div>
+            </div>
+
+            <div id="bbox-controls">
+                <h3>Bounding Box</h3>
+                <div class="bbox-grid">
+                    <div class="bbox-field">
+                        <label for="bbox-lamax">N Lat</label>
+                        <input type="number" id="bbox-lamax" step="0.1" />
+                    </div>
+                    <div class="bbox-field">
+                        <label for="bbox-lomin">W Lon</label>
+                        <input type="number" id="bbox-lomin" step="0.1" />
+                    </div>
+                    <div class="bbox-field">
+                        <label for="bbox-lomax">E Lon</label>
+                        <input type="number" id="bbox-lomax" step="0.1" />
+                    </div>
+                    <div class="bbox-field">
+                        <label for="bbox-lamin">S Lat</label>
+                        <input type="number" id="bbox-lamin" step="0.1" />
+                    </div>
+                </div>
+                <div class="bbox-buttons">
+                    <button id="btn-apply-bbox">Apply</button>
+                    <button id="btn-use-map-bounds">Map Bounds</button>
+                    <button id="btn-draw-bbox">Draw Box</button>
+                </div>
+            </div>
+
+            <div id="view-controls">
+                <h3>Map Style</h3>
+                <div class="view-buttons">
+                    <button class="view-btn active" data-view="normal">Normal</button>
+                    <button class="view-btn" data-view="atc">ATC Radar</button>
+                </div>
+            </div>
+
+            <div id="atc-controls">
+                <h3>Live ATC Audio</h3>
+                <button id="btn-atc-feeds">Browse Feeds</button>
+            </div>
+
+            <div id="monitor-section">
+                <h3>Monitoring <span id="monitor-count">(0)</span></h3>
+                <div id="monitor-list"></div>
+            </div>
+
+            <button id="btn-back-overview" hidden>Back to Overview</button>
+        </div>
+
+        <div id="map-container">
+            <div id="map"></div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+    <script type="module" src="/js/app.js"></script>
+</body>
+</html>

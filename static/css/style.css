@@ -1,0 +1,1050 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --sidebar-width: 360px;
+    --bg-dark: #1a1a2e;
+    --bg-panel: #16213e;
+    --bg-card: #0f3460;
+    --text-primary: #e0e0e0;
+    --text-green: #00ff88;
+    --text-amber: #ffaa00;
+    --text-red: #ff4444;
+    --text-cyan: #00ccff;
+    --text-dim: #667788;
+    --border-color: #2a3a5e;
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    overflow: hidden;
+}
+
+#app {
+    display: flex;
+    height: 100%;
+}
+
+/* Sidebar */
+#sidebar {
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    background: var(--bg-panel);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+#sidebar-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#sidebar-header h2 {
+    font-size: 16px;
+    color: var(--text-cyan);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+#status-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--text-dim);
+}
+
+#flight-count {
+    color: var(--text-green);
+}
+
+/* Bounding Box Controls */
+#bbox-controls {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#bbox-controls h3,
+#view-controls h3,
+#monitor-section h3 {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.bbox-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.bbox-field label {
+    display: block;
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-bottom: 2px;
+}
+
+.bbox-field input {
+    width: 100%;
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 4px 6px;
+    font-family: inherit;
+    font-size: 12px;
+    border-radius: 3px;
+}
+
+.bbox-field input:focus {
+    outline: none;
+    border-color: var(--text-cyan);
+}
+
+.bbox-buttons {
+    display: flex;
+    gap: 4px;
+    margin-top: 8px;
+}
+
+.bbox-buttons button {
+    flex: 1;
+    padding: 6px 4px;
+    font-family: inherit;
+    font-size: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#btn-apply-bbox {
+    background: var(--bg-card);
+    color: var(--text-cyan);
+}
+
+#btn-apply-bbox:hover {
+    background: var(--text-cyan);
+    color: var(--bg-dark);
+}
+
+#btn-use-map-bounds,
+#btn-draw-bbox {
+    background: transparent;
+    color: var(--text-dim);
+}
+
+#btn-use-map-bounds:hover,
+#btn-draw-bbox:hover {
+    color: var(--text-primary);
+    border-color: var(--text-primary);
+}
+
+#btn-draw-bbox.drawing {
+    color: var(--text-amber);
+    border-color: var(--text-amber);
+}
+
+/* View Controls */
+#view-controls {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.view-buttons {
+    display: flex;
+    gap: 4px;
+}
+
+.view-btn {
+    flex: 1;
+    padding: 6px 4px;
+    font-family: inherit;
+    font-size: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: transparent;
+    color: var(--text-dim);
+    transition: all 0.2s;
+}
+
+.view-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--text-primary);
+}
+
+.view-btn.active {
+    background: var(--bg-card);
+    color: var(--text-cyan);
+    border-color: var(--text-cyan);
+}
+
+/* Monitor Section */
+#monitor-section {
+    padding: 12px 16px;
+    flex: 1;
+}
+
+#monitor-count {
+    color: var(--text-green);
+}
+
+#monitor-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Monitor Card */
+.monitor-card {
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-size: 11px;
+    line-height: 1.6;
+    transition: border-color 0.2s;
+}
+
+.monitor-card:hover {
+    border-color: var(--text-cyan);
+}
+
+.monitor-card.lost {
+    border-color: var(--text-amber);
+    opacity: 0.7;
+}
+
+.monitor-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.monitor-callsign {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.monitor-phase {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 2px 6px;
+    border-radius: 2px;
+    font-weight: 600;
+}
+
+.phase-climb {
+    background: #1a4a1a;
+    color: var(--text-green);
+}
+
+.phase-descent {
+    background: #4a3a1a;
+    color: var(--text-amber);
+}
+
+.phase-cruise {
+    background: #1a2a4a;
+    color: var(--text-cyan);
+}
+
+.phase-ground {
+    background: #2a2a2a;
+    color: #888;
+}
+
+.monitor-vrate {
+    color: var(--text-green);
+    font-size: 11px;
+}
+
+.monitor-vrate.descending {
+    color: var(--text-amber);
+}
+
+/* Enrichment lines */
+.monitor-enrichment-line {
+    font-size: 10px;
+    padding: 1px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ac-line {
+    color: var(--text-cyan);
+}
+
+.route-line {
+    color: var(--text-green);
+    font-weight: 600;
+}
+
+.monitor-lost {
+    color: var(--text-amber);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.monitor-data {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px 8px;
+    margin: 4px 0;
+}
+
+.monitor-datum {
+    display: flex;
+    gap: 4px;
+}
+
+.monitor-datum .label {
+    color: var(--text-dim);
+    font-size: 10px;
+}
+
+.monitor-datum .value {
+    color: var(--text-primary);
+    font-size: 11px;
+}
+
+/* Altitude Chart */
+.altitude-chart-container {
+    margin: 6px 0;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 3px;
+    padding: 4px;
+    position: relative;
+}
+
+.altitude-chart-label {
+    font-size: 9px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+}
+
+.altitude-chart {
+    width: 100%;
+    height: 40px;
+    display: block;
+}
+
+/* Speed Chart */
+.speed-chart-container {
+    margin: 4px 0 6px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 3px;
+    padding: 4px;
+}
+
+.speed-chart {
+    width: 100%;
+    height: 30px;
+    display: block;
+}
+
+.monitor-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.monitor-actions button {
+    flex: 1;
+    padding: 4px;
+    font-family: inherit;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 3px;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+}
+
+.btn-focus {
+    background: var(--bg-card);
+    color: var(--text-cyan);
+}
+
+.btn-focus:hover {
+    background: var(--text-cyan);
+    color: var(--bg-dark);
+}
+
+.btn-track {
+    background: var(--bg-card);
+    color: var(--text-green);
+}
+
+.btn-track:hover {
+    background: var(--text-green);
+    color: var(--bg-dark);
+}
+
+.btn-track.active {
+    background: var(--text-green);
+    color: var(--bg-dark);
+}
+
+.btn-remove {
+    background: transparent;
+    color: var(--text-red);
+    border-color: transparent;
+}
+
+.btn-remove:hover {
+    border-color: var(--text-red);
+}
+
+/* Back to Overview Button */
+#btn-back-overview {
+    margin: 12px 16px;
+    padding: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: var(--text-cyan);
+    color: var(--bg-dark);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+#btn-back-overview:hover {
+    background: #33ddff;
+}
+
+/* Map */
+#map-container {
+    flex: 1;
+    position: relative;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+/* Aircraft icon on map */
+.aircraft-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.aircraft-icon svg {
+    filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.8));
+}
+
+.aircraft-icon.on-ground svg {
+    opacity: 0.5;
+}
+
+.aircraft-icon.monitored svg {
+    filter: drop-shadow(0 0 4px rgba(0, 204, 255, 0.8));
+}
+
+/* ATC data tag on map */
+.atc-label {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 10px;
+    color: #00ff88;
+    text-shadow: 0 0 4px rgba(0, 0, 0, 0.9);
+    white-space: nowrap;
+    pointer-events: none;
+    line-height: 1.3;
+}
+
+body.atc-mode .atc-label {
+    color: #00ff88;
+}
+
+/* Aircraft popup */
+.flight-popup {
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 12px;
+    min-width: 220px;
+}
+
+.flight-popup h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+    color: #0f3460;
+}
+
+.flight-popup .popup-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px 10px;
+}
+
+.flight-popup .popup-label {
+    color: #666;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.flight-popup .popup-value {
+    font-weight: 600;
+}
+
+.flight-popup .popup-actions {
+    display: flex;
+    gap: 4px;
+    margin-top: 8px;
+}
+
+.flight-popup button {
+    flex: 1;
+    padding: 6px;
+    font-family: inherit;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: #0f3460;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.flight-popup button:hover {
+    background: #1a5276;
+}
+
+.flight-popup button.monitored {
+    background: #27ae60;
+}
+
+/* Squawk alerts */
+.squawk-emergency {
+    color: var(--text-red) !important;
+    font-weight: 700;
+}
+
+/* ATC Radar Mode */
+body.atc-mode {
+    --bg-dark: #0a0a0a;
+    --bg-panel: #0d0d0d;
+    --bg-card: #1a1a1a;
+    --text-primary: #00ff88;
+    --text-dim: #336644;
+    --border-color: #1a3322;
+}
+
+body.atc-mode #sidebar {
+    background: #0a0a0a;
+    border-right-color: #1a3322;
+}
+
+body.atc-mode #sidebar-header h2 {
+    color: #00ff88;
+}
+
+body.atc-mode .monitor-callsign {
+    color: #00ff88;
+}
+
+body.atc-mode .monitor-datum .value {
+    color: #00ff88;
+}
+
+body.atc-mode .aircraft-icon svg {
+    filter: drop-shadow(0 0 3px rgba(0, 255, 136, 0.6));
+}
+
+/* Draw rectangle style override */
+.leaflet-draw-draw-rectangle {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23333" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="1"/></svg>') !important;
+}
+
+/* Track line on map */
+.flight-track-line {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Trajectory / focus track */
+.trajectory-line {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Leaflet layer control styling in dark mode */
+body.atc-mode .leaflet-control-layers {
+    background: #0a0a0a;
+    color: #00ff88;
+    border-color: #1a3322;
+}
+
+body.atc-mode .leaflet-control-zoom a {
+    background: #0a0a0a;
+    color: #00ff88;
+    border-color: #1a3322;
+}
+
+body.atc-mode .leaflet-bar a:hover {
+    background: #1a3322;
+}
+
+/* ATC Controls (sidebar section) */
+#atc-controls {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#atc-controls h3 {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+#btn-atc-feeds {
+    width: 100%;
+    padding: 8px;
+    font-family: inherit;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: var(--bg-card);
+    color: var(--text-amber);
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+#btn-atc-feeds:hover {
+    background: var(--text-amber);
+    color: var(--bg-dark);
+    border-color: var(--text-amber);
+}
+
+/* ATC Feed Overlay */
+.atc-overlay {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 380px;
+    max-height: calc(100% - 24px);
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.atc-overlay.hidden {
+    display: none;
+}
+
+.atc-overlay-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.atc-overlay-header h3 {
+    font-size: 13px;
+    color: var(--text-amber);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.atc-overlay-close {
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+}
+
+.atc-overlay-close:hover {
+    color: var(--text-primary);
+}
+
+.atc-search-bar {
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.atc-search-bar input {
+    width: 100%;
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    border-radius: 3px;
+}
+
+.atc-search-bar input:focus {
+    outline: none;
+    border-color: var(--text-amber);
+}
+
+.atc-search-bar input::placeholder {
+    color: var(--text-dim);
+}
+
+.atc-region-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.atc-region-tab {
+    padding: 3px 8px;
+    font-family: inherit;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: transparent;
+    color: var(--text-dim);
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.atc-region-tab:hover {
+    color: var(--text-primary);
+    border-color: var(--text-primary);
+}
+
+.atc-region-tab.active {
+    background: var(--bg-card);
+    color: var(--text-amber);
+    border-color: var(--text-amber);
+}
+
+.atc-feed-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 6px 14px;
+    max-height: 400px;
+}
+
+.atc-feed-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 8px;
+    border-radius: 3px;
+    transition: background 0.15s;
+}
+
+.atc-feed-item:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.atc-feed-item.active {
+    background: rgba(255, 170, 0, 0.08);
+}
+
+.atc-feed-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.atc-feed-name {
+    font-size: 12px;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.atc-feed-icao {
+    font-size: 10px;
+    color: var(--text-dim);
+}
+
+.atc-feed-add {
+    padding: 4px 10px;
+    font-family: inherit;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: var(--bg-card);
+    color: var(--text-amber);
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+}
+
+.atc-feed-add:hover:not([disabled]) {
+    background: var(--text-amber);
+    color: var(--bg-dark);
+}
+
+.atc-feed-add[disabled] {
+    color: var(--text-green);
+    border-color: var(--text-green);
+    cursor: default;
+    opacity: 0.7;
+}
+
+.atc-overlay-footer {
+    padding: 8px 14px;
+    font-size: 9px;
+    color: var(--text-dim);
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+}
+
+/* ATC Audio List (floating bottom panel) */
+.atc-audio-list {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 340px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.atc-audio-list.hidden {
+    display: none;
+}
+
+.atc-audio-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.atc-audio-list-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-amber);
+}
+
+#atc-active-count {
+    color: var(--text-green);
+}
+
+.atc-audio-list-collapse {
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+}
+
+.atc-audio-list-collapse:hover {
+    color: var(--text-primary);
+}
+
+.atc-audio-list-items {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.atc-audio-list-items.collapsed {
+    display: none;
+}
+
+.atc-audio-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.atc-audio-item:last-child {
+    border-bottom: none;
+}
+
+.atc-audio-status {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 2px 5px;
+    border-radius: 2px;
+    min-width: 32px;
+    text-align: center;
+}
+
+.atc-audio-status.live {
+    background: #1a4a1a;
+    color: var(--text-green);
+}
+
+.atc-audio-status.loading {
+    background: #3a3a1a;
+    color: var(--text-amber);
+}
+
+.atc-audio-status.error {
+    background: #4a1a1a;
+    color: var(--text-red);
+}
+
+.atc-audio-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.atc-audio-name {
+    font-size: 11px;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.atc-audio-icao {
+    font-size: 9px;
+    color: var(--text-dim);
+}
+
+.atc-audio-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.atc-btn-mute {
+    background: none;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 2px;
+    line-height: 1;
+}
+
+.atc-volume {
+    width: 50px;
+    height: 4px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: var(--border-color);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+}
+
+.atc-volume::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 10px;
+    height: 10px;
+    background: var(--text-amber);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.atc-volume::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+    background: var(--text-amber);
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+}
+
+.atc-btn-remove {
+    background: none;
+    border: none;
+    color: var(--text-red);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 2px 4px;
+    line-height: 1;
+    opacity: 0.6;
+}
+
+.atc-btn-remove:hover {
+    opacity: 1;
+}
+
+/* ATC mode overrides for audio panel */
+body.atc-mode .atc-overlay {
+    background: #0a0a0a;
+    border-color: #1a3322;
+}
+
+body.atc-mode .atc-overlay-header h3,
+body.atc-mode .atc-audio-list-title {
+    color: #00ff88;
+}
+
+body.atc-mode .atc-feed-add {
+    color: #00ff88;
+}
+
+body.atc-mode .atc-feed-add:hover:not([disabled]) {
+    background: #00ff88;
+    color: #0a0a0a;
+}
+
+body.atc-mode .atc-region-tab.active {
+    color: #00ff88;
+    border-color: #00ff88;
+}
+
+body.atc-mode .atc-audio-list {
+    background: #0a0a0a;
+    border-color: #1a3322;
+}
+
+body.atc-mode #btn-atc-feeds {
+    color: #00ff88;
+}
+
+body.atc-mode #btn-atc-feeds:hover {
+    background: #00ff88;
+    color: #0a0a0a;
+}
